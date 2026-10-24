@@ -352,6 +352,8 @@ h1 strong { font-weight: 700; }
 
 .proj:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
 
+.proj.proj-text { grid-template-columns: 1fr; }
+
 .proj-media {
   border-radius: 6px;
   overflow: hidden;

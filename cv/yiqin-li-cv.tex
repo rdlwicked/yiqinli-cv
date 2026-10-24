@@ -7,15 +7,16 @@
 \usepackage{titlesec}
 \usepackage{microtype}
 \usepackage{xcolor}
+\usepackage{needspace}
 \usepackage[colorlinks=true,urlcolor=blue!60!black,linkcolor=blue!60!black]{hyperref}
 \hypersetup{pdftitle={Yiqin Li -- Research CV},pdfauthor={Yiqin Li}}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{2pt}
-\setlist[itemize]{leftmargin=1.3em,itemsep=3pt,topsep=3.5pt,parsep=0pt,partopsep=0pt}
+\setlist[itemize]{leftmargin=1.3em,itemsep=2pt,topsep=3pt,parsep=0pt,partopsep=0pt}
 \titleformat{\section}{\large\bfseries}{}{0pt}{}[\vspace{0.2em}\titlerule]
-\titlespacing*{\section}{0pt}{0.8em}{0.45em}
+\titlespacing*{\section}{0pt}{0.7em}{0.4em}
 \pagestyle{empty}
-\newcommand{\project}[1]{\vspace{0.25em}\textit{#1}\par}
+\newcommand{\project}[1]{\needspace{3\baselineskip}\vspace{0.25em}\textit{#1}\par}
 % Public by default. Set \cvphone only when building a private formal copy.
 \providecommand{\cvphone}{}
 \begin{document}
@@ -41,16 +42,32 @@ Coursework: Deep Learning, Computer Vision, Reinforcement Learning, NLP, Robotic
 \textbf{Shrewsbury School, UK}\hfill 09/2016 -- 06/2021\par
 A Levels: Computer Science, Mathematics, Further Mathematics, Physics (all A*).
 
-\section*{Research Experience \& Projects}
-\textbf{University College London, London}\hfill 04/2026 -- 10/2026\par
-\textit{Research Assistant}
-
-% Submission status and authorship are intentionally omitted until confirmed.
-\project{RAI: Recursive Accelerated Imitation for Robot Manipulation}
+\section*{Publications}
 \begin{itemize}
-\item Contributed to recursive imitation learning that trains successive robot policies on accelerated rollouts with targeted human corrections.
-\item Worked on XR teleoperation, multimodal data collection, contact-force estimation, and real-time chunked deployment connecting 30\,Hz policy actions to 200\,Hz arm control.
-\item The project achieved 92.3\% mean full-trial success across four tasks versus 62.5\% for teleoperation with the same architecture and episode count; a separate cyclic task reached 2.46$\times$ the seed policy's throughput.
+\item \textbf{RAI: Recursive Accelerated Imitation for Robot Manipulation.} \textbf{Co-first author}. Under review at ICRA 2027.
+\end{itemize}
+
+\section*{Research Experience \& Projects}
+\textbf{University College London, London}\hfill 04/2026 -- Present\par
+\textit{PhD student}
+
+\project{TacDexter: Visuo-Tactile Dexterous Manipulation Dataset (ongoing)}
+\begin{itemize}
+\item Built, end to end, a teleoperation and data-collection system for a 12-DoF tactile dexterous hand (XHAND1), synchronising hand tracking, VR wrist pose, egocentric RGB, joint state, and fingertip tactile arrays.
+\item Added hand retargeting, force-limited grasp primitives, and VR-controller episode control; exports pass the Open-X-Tactile quality checks.
+\end{itemize}
+
+\project{RRD-VLA: Rectified Recurrent-Depth VLA (ongoing)}
+\begin{itemize}
+\item Recurrent-depth VLA action heads improve with more iterations, but each one adds control latency. We distil the recurrent core so that one or two iterations match the full loop.
+\item Evaluated closed-loop on CALVIN, LIBERO, and SimplerEnv: a rectified single step recovers 99\% of full-depth performance on CALVIN.
+\end{itemize}
+
+\project{RAI: Recursive Accelerated Imitation for Robot Manipulation (ICRA 2027 submission)}
+\begin{itemize}
+\item Recursive imitation learning on accelerated rollouts with targeted human corrections, using XR teleoperation, multimodal data collection, and real-time action chunking.
+\item Built sensorless contact-force estimation for an arm without a force sensor, combining a learned free-motion torque model with a momentum observer; used for audio force feedback to the operator and as a force input to the VLA policy.
+\item 92.3\% mean success across four tasks versus 62.5\% for teleoperation data alone; 2.46$\times$ the seed policy's throughput on a cyclic task.
 \end{itemize}
 
 \vspace{0.3em}
@@ -60,13 +77,13 @@ A Levels: Computer Science, Mathematics, Further Mathematics, Physics (all A*).
 \project{Evo-SOTA -- Open-Source VLA Benchmark Leaderboard
 (\href{https://github.com/MINT-SJTU/Evo-SOTA.io}{GitHub}, \href{https://sota.evomind-tech.com/}{Website})}
 \begin{itemize}
-\item Built and maintained an open-source VLA leaderboard with interactive metric tables, visualisations, and paper/code links; now covers eight benchmarks and has 160+ GitHub stars.
+\item Built and maintain an open-source VLA leaderboard with interactive metric tables, visualisations, and paper/code links; covers eight benchmarks and has 160+ GitHub stars.
 \end{itemize}
 
 \project{Dexterous-Hand VLA Pipeline}
 \begin{itemize}
-\item Built a real-robot data-collection system integrating LinkerHand O6, xArm6, and a UDCAP glove using ROS2 and UDP, with a stable logging pipeline for dexterous manipulation.
-\item Adapted Evo-1 for dexterous manipulation and established an end-to-end pipeline from demonstration collection and training to simulation/real-robot inference and evaluation.
+\item Built a real-robot data-collection system integrating a LinkerHand O6 hand, xArm6 arm, and UDCAP data glove over ROS2.
+\item Adapted the Evo-1 VLA for dexterous manipulation, with an end-to-end pipeline from demonstration collection and training to simulation and real-robot evaluation.
 \end{itemize}
 
 \vspace{0.3em}
@@ -75,36 +92,33 @@ A Levels: Computer Science, Mathematics, Further Mathematics, Physics (all A*).
 (\href{https://drive.google.com/file/d/1K73N2DSxgWx-KpYjoMT5HGPZa2O6FDzf/view}{Thesis},
 \href{https://drive.google.com/file/d/1KujpTWDKf0UbPRU1EWuXpjhngPI5dSma/view}{Demo})
 \begin{itemize}
-\item Built an LLM planner and behaviour-tree controller for multi-step tabletop manipulation, combining task decomposition, policy execution, and automatic failure recovery.
-\item Extended DINOBot to multi-task imitation learning in PyBullet with a Franka Panda; built an interface for non-expert users to clarify commands and teach new behaviours through demonstrations.
-\item In a controlled user study, achieved 100\% pick-and-place and 65.8\% multi-step success with recovery, 2.4$\times$ the zero-shot baseline; system mental demand was 1.0/7 (NASA-TLX).
+\item Built an LLM planner and behaviour-tree controller for multi-step tabletop manipulation, with task decomposition and automatic failure recovery.
+\item Extended DINOBot to multi-task imitation learning with a Franka Panda, and built an interface for non-expert users to teach new behaviours through demonstration.
+\item User study: 100\% pick-and-place and 65.8\% multi-step success, 2.4$\times$ the zero-shot baseline.
 \end{itemize}
 
-\newpage
 \section*{Professional Experience}
 \textbf{Thomson Reuters Labs, London}\hfill 06/2025 -- 12/2025\par
 \textit{Applied Scientist Intern}
 \begin{itemize}
-\item \textbf{Agentic systems.} Developed capabilities for Westlaw Deep Research Agent; owned the guardrail subsystem for query-intent classification and policy routing.
-\item \textbf{Model fine-tuning and benchmarking.} Compared prompt-only baselines, proprietary models, and LoRA-tuned Qwen3 8B/14B for guardrail classification; applied data augmentation, probability calibration, and precision--recall threshold selection.
-\item \textbf{Evaluation infrastructure.} Enhanced an internal spaCy-based NLP pipeline converting LLM-generated answers into structured representations; evaluated five agent iterations using answer completeness and misattribution metrics to guide development.
+\item \textbf{Agentic systems.} Developed capabilities for the Westlaw Deep Research Agent; owned the guardrail subsystem for query-intent classification and policy routing.
+\item \textbf{Fine-tuning and benchmarking.} Compared prompt-only baselines, proprietary models, and LoRA-tuned Qwen3 8B/14B for guardrail classification, with data augmentation and calibrated thresholds.
+\item \textbf{Evaluation.} Built the evaluation used to compare five agent iterations on completeness and misattribution.
 \end{itemize}
 
 \vspace{0.4em}
 \textbf{Huawei, London}\hfill 04/2024 -- 09/2024\par
 \textit{NLP Researcher Intern}
 \begin{itemize}
-\item \textbf{Knowledge graphs.} Built an LLM-based graph-construction pipeline on GPU clusters, generating domain-specific graphs with 30K+ nodes deployed in Huawei Browser; acknowledged in a Findings of ACL 2025 paper (\href{https://aclanthology.org/2025.findings-acl.602.pdf}{PDF}).
-\item \textbf{Data engineering.} Developed a production pipeline using Pydantic and Pandas to convert unstructured LLM-generated graphs into schema-aligned records, improving data integrity and maintainability.
-\item \textbf{NLP tooling.} Built a RAG/LLM pipeline for character-relation and attribute extraction, and an N-gram NER validation module for Huawei Reading; improved NER accuracy by 15\%+ on held-out tests.
+\item \textbf{Knowledge graphs.} Built an LLM-based graph-construction pipeline on GPU clusters, producing domain graphs with 30K+ nodes deployed in Huawei Browser; acknowledged in a Findings of ACL 2025 paper (\href{https://aclanthology.org/2025.findings-acl.602.pdf}{PDF}).
+\item \textbf{NLP tooling.} Built a RAG/LLM pipeline for relation and attribute extraction and an NER validation module for Huawei Reading; improved NER accuracy by 15\%+.
 \end{itemize}
 
 \vspace{0.4em}
 \textbf{Shanghai Wicresoft, Shanghai}\hfill 07/2023 -- 08/2023\par
 \textit{Big Data Engineer Intern}
 \begin{itemize}
-\item \textbf{Knowledge graph and QA.} Built a Neo4j graph (10K nodes, 40K edges) and a rule-based pipeline converting unstructured legal clauses into structured records at approximately 90\% conversion for an AI-driven QA system.
-\item \textbf{Data processing.} Processed and cleaned 40,000+ entries to support model training and evaluation; developed a graph-access API for internal analysts.
+\item Built a Neo4j knowledge graph (10K nodes, 40K edges) and a rule-based pipeline converting legal clauses into structured records for an AI-driven QA system.
 \end{itemize}
 
 \section*{Honours \& Awards}
@@ -116,11 +130,10 @@ A Levels: Computer Science, Mathematics, Further Mathematics, Physics (all A*).
 
 \section*{Technical Skills}
 \begin{itemize}
-\item \textbf{Programming:} Python, Kotlin, C, Haskell, SQL
-\item \textbf{Robot learning:} Imitation learning, flow-matching policies, real-time action chunking, human-in-the-loop data collection, multimodal policy deployment
+\item \textbf{Programming:} Python, Kotlin, C, Haskell, SQL \quad \textbf{Languages:} English and Mandarin (fluent)
+\item \textbf{Robot learning:} VLA models, imitation learning, flow-matching policies, action chunking, teleoperation and data collection, force and tactile sensing
 \item \textbf{Robotics and simulation:} ROS2, PyBullet, Isaac Sim/Lab, MuJoCo, XR teleoperation
 \item \textbf{ML and data:} PyTorch, LoRA, spaCy, Pydantic, Pandas, Neo4j
-\item \textbf{Languages:} English and Mandarin (fluent)
 \end{itemize}
 
 \section*{Interests}
