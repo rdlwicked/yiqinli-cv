@@ -617,9 +617,18 @@ button { font: inherit; }
 }
 
 .proj-media video {
-  max-height: 280px;
   object-fit: contain;
   background: #000;
+}
+
+/* Portrait clips hug their own 9:16 ratio in a narrow column, about as tall
+   as the card text, so there are no letterbox bars or empty card space. */
+.proj-item.media-portrait { grid-template-columns: minmax(0, 1fr) auto; }
+
+.media-portrait .proj-media video {
+  width: auto;
+  height: 180px;
+  aspect-ratio: auto 720 / 1280;
 }
 
 .proj-media img { background: var(--surface-2); }
@@ -877,6 +886,7 @@ button { font: inherit; }
   .exp-loc::before { content: "·"; margin-right: 10px; }
 
   .proj-item.has-media { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .media-portrait .proj-media video { height: 280px; }
 
   .life-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
