@@ -4,335 +4,418 @@
   <meta charset="UTF-8"/>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Yiqin Li &mdash; PhD Student at UCL</title>
+  <title>Yiqin Li · PhD Student at UCL</title>
   <meta name="description" content="Yiqin Li - PhD student at UCL, supervised by Zhibin Li. Research interests in multimodal foundation models, low-latency visuomotor policies, world models, and physical interaction."/>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', saved || (dark ? 'dark' : 'light'));
+      } catch (e) {}
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
 
-  <!-- Progress Bar -->
-  <progress id="progress" value="0" max="100"></progress>
-
-  <!-- Navigation -->
-  <nav id="nav">
-    <div class="nav-inner">
-      <a href="#" class="nav-name"><strong>Yiqin</strong> Li</a>
-      <div class="nav-links" id="nav-links">
-        <a href="#about">about</a>
-        <a href="#research">research interests</a>
-        <a href="#projects">projects</a>
-        <a href="#experience">background</a>
-        <a href="#life">life</a>
-        <a href="/docs/cv.pdf?v=c3b1bfbe694d" target="_blank" rel="noopener">cv</a>
-      </div>
-      <div class="nav-right">
-        <button id="theme-toggle" aria-label="Toggle theme" title="Toggle theme">
-          <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-          <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        </button>
-        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
+  <!-- Masthead -->
+  <header class="masthead">
+    <div class="masthead__inner">
+      <nav class="greedy-nav" id="greedy-nav" aria-label="Sections">
+        <a class="site-title" href="#">Yiqin Li</a>
+        <ul class="visible-links" id="visible-links">
+          <li><a href="#about">About Me</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#publications">Publications</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#honours">Honours</a></li>
+          <li><a href="#life">Life</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="/docs/cv.pdf?v=c3b1bfbe694d" target="_blank" rel="noopener">CV</a></li>
+        </ul>
+        <div class="nav-tools">
+          <button class="nav-btn greedy-btn" id="greedy-btn" type="button" aria-label="More sections" aria-expanded="false" aria-controls="hidden-links" hidden>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+          </button>
+          <button class="nav-btn theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+            <svg class="icon-moon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          </button>
+        </div>
+        <ul class="hidden-links" id="hidden-links" hidden></ul>
+      </nav>
     </div>
-  </nav>
+  </header>
 
-  <!-- About -->
-  <section id="about" class="section">
-    <div class="container">
-      <div class="profile">
-        <div class="profile-info">
-          <h1><strong>Yiqin</strong> Li</h1>
-          <p class="profile-title">PhD Student &middot; University College London</p>
-          <p class="profile-bio">
-            I am a PhD student at <strong>University College London (UCL)</strong>,
-            supervised by <a href="https://www.linkedin.com/in/zhibin-alex-li/" target="_blank" rel="noopener">Zhibin Li</a>.
-            I received my MEng in Computing (AI &amp; Machine Learning) from
-            <strong>Imperial College London</strong> with First-class Honours.
-          </p>
-          <p class="profile-bio">
-            My research interests lie in combining <strong>multimodal foundation models</strong>
-            with <strong>low-latency visuomotor policies</strong> to build robust robot systems
-            that operate reliably in the real world. I am also interested in
-            <strong>world models and foundation models grounded in physical interaction</strong>,
-            particularly how prediction and action can be learned together.
-          </p>
-          <div class="profile-links">
-            <a href="mailto:yiqinli230@gmail.com">yiqinli230@gmail.com</a>
-            <span class="sep">/</span>
-            <a href="https://github.com/rdlwicked" target="_blank" rel="noopener">GitHub</a>
-            <span class="sep">/</span>
-            <a href="https://linkedin.com/in/yiqin-li" target="_blank" rel="noopener">LinkedIn</a>
-            <span class="sep">/</span>
-            <a href="https://drive.google.com/file/d/1K73N2DSxgWx-KpYjoMT5HGPZa2O6FDzf/view" target="_blank" rel="noopener">Thesis</a>
-            <span class="sep">/</span>
-            <a href="/docs/cv.pdf?v=c3b1bfbe694d" target="_blank" rel="noopener">CV</a>
-          </div>
+  <div class="layout" id="main">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="author">
+        <img class="author__avatar" src="/images/profile-avatar.jpg" alt="Yiqin Li" width="175" height="175" loading="eager"/>
+        <div class="author__content">
+          <h1 class="author__name">Yiqin Li</h1>
+          <p class="author__bio">PhD Student &middot; University College London</p>
         </div>
-        <div class="profile-photo">
-          <img src="/images/profile.jpg" alt="Yiqin Li" loading="eager"/>
-        </div>
+        <ul class="author__urls">
+          <li class="author__location">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+            <span>London, UK</span>
+          </li>
+          <li>
+            <a href="mailto:yiqinli230@gmail.com" title="Email">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <span>Email</span>
+            </a>
+          </li>
+          <li>
+            <a href="/docs/cv.pdf?v=c3b1bfbe694d" target="_blank" rel="noopener" title="Curriculum Vitae">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              <span>Curriculum Vitae</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/rdlwicked" target="_blank" rel="noopener" title="GitHub">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+              <span>GitHub</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://linkedin.com/in/yiqin-li" target="_blank" rel="noopener" title="LinkedIn">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              <span>LinkedIn</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://drive.google.com/file/d/1K73N2DSxgWx-KpYjoMT5HGPZa2O6FDzf/view" target="_blank" rel="noopener" title="Thesis">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              <span>Thesis</span>
+            </a>
+          </li>
+        </ul>
       </div>
-    </div>
-  </section>
+    </aside>
 
-  <hr class="divider"/>
+    <!-- Main content -->
+    <main class="page__content">
 
-  <!-- Research Interests -->
-  <section id="research" class="section">
-    <div class="container">
-      <h2><a href="#research" style="color: inherit">research interests</a></h2>
-      <p class="section-desc">
-        How can robots connect broad multimodal knowledge with responsive control,
-        and learn predictive models through physical interaction?
-      </p>
-      <div class="research-list">
-        <div class="research-item">
-          <h3>Foundation Models &amp; Real-Time Control</h3>
-          <p>Combining multimodal foundation models with low-latency visuomotor policies, with an emphasis on responsive closed-loop behaviour and reliable deployment on real robots.</p>
-        </div>
-        <div class="research-item">
-          <h3>World Models &amp; Physical Interaction</h3>
-          <p>Exploring how world models and foundation models can learn from physical interaction, and how predictive representations can support robot learning, planning, and control.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <hr class="divider"/>
-
-  <!-- Projects -->
-  <section id="projects" class="section">
-    <div class="container">
-      <h2><a href="#projects" style="color: inherit">selected research &amp; projects</a></h2>
-
-      <article class="proj proj-text" id="tacdexter">
-        <div class="proj-body">
-          <p class="proj-eyebrow">Ongoing &middot; UCL PhD</p>
-          <h3>TacDexter: Visuo-Tactile Dexterous Manipulation Dataset</h3>
-          <p class="proj-meta">Tactile Sensing &middot; Dexterous Teleoperation &middot; Open Dataset</p>
-          <p>
-            A teleoperation and data-collection system for a 12-DoF tactile dexterous hand (XHAND1),
-            combining hand tracking, VR wrist pose, egocentric RGB, and fingertip tactile sensing.
-            The goal is an open visuo-tactile dataset for learning contact-rich dexterous manipulation.
+      <!-- About -->
+      <section id="about" class="bio-card" aria-label="About me">
+        <p class="bio-text">
+          I am a PhD student at <strong>University College London (UCL)</strong>,
+          supervised by <a href="https://www.linkedin.com/in/zhibin-alex-li/" target="_blank" rel="noopener">Zhibin Li</a>.
+          I received my MEng in Computing (AI &amp; Machine Learning) from
+          <strong>Imperial College London</strong> with First-class Honours.
+        </p>
+        <p class="bio-text">
+          My research interests lie in combining <strong>multimodal foundation models</strong>
+          with <strong>low-latency visuomotor policies</strong> to build robust robot systems
+          that operate reliably in the real world. I am also interested in
+          <strong>world models and foundation models grounded in physical interaction</strong>,
+          particularly how prediction and action can be learned together.
+        </p>
+        <div class="bio-interests" id="research">
+          <span class="bio-interests-label">Research Interests</span>
+          <p class="bio-question">
+            How can robots connect broad multimodal knowledge with responsive control,
+            and learn predictive models through physical interaction?
           </p>
-        </div>
-      </article>
-
-      <article class="proj proj-text" id="rrd-vla">
-        <div class="proj-body">
-          <p class="proj-eyebrow">Ongoing &middot; UCL PhD</p>
-          <h3>RRD-VLA: Rectified Recurrent-Depth VLA</h3>
-          <p class="proj-meta">VLA Efficiency &middot; Distillation &middot; Low-Latency Control</p>
-          <p>
-            Recurrent-depth VLAs improve as their action head iterates more, but every iteration adds
-            latency to a real-time control loop. We rectify the recurrent core by distillation so that
-            one or two iterations reach what the full loop converges to, evaluated closed-loop on
-            CALVIN, LIBERO, and SimplerEnv.
-          </p>
-        </div>
-      </article>
-
-      <article class="proj proj-featured" id="rai">
-        <figure class="proj-figure">
-          <div class="proj-media proj-media-video">
-            <video muted loop playsinline controls preload="metadata" poster="/images/rai-video-poster.jpg" aria-label="RAI real-robot manipulation project video">
-              <source src="/videos/rai-demo.mp4" type="video/mp4">
-              Your browser does not support embedded video. <a href="/videos/rai-demo.mp4">Download the RAI project video</a>.
-            </video>
-          </div>
-          <figcaption>From demonstrations to accelerated, human-corrected robot experience.</figcaption>
-        </figure>
-        <div class="proj-body">
-          <p class="proj-eyebrow">UCL Research Assistant &middot; April &ndash; October 2026 &middot; Under review at ICRA 2027</p>
-          <h3>RAI: Recursive Accelerated Imitation for Robot Manipulation</h3>
-          <p class="proj-meta">Interactive Imitation Learning &middot; Contact-Rich Manipulation</p>
-          <p>
-            RAI closes the loop between imitation learning and deployment: each round executes
-            the current policy faster, records its rollouts with targeted human corrections,
-            and trains the next policy on the accumulated experience. The multimodal
-            flow-matching policy combines vision, proprioception, and estimated contact forces.
-          </p>
-          <p>
-            During my research assistantship at UCL, my work on the project spanned real-robot teleoperation, data collection and conversion,
-            and real-time chunked policy deployment, connecting 30 Hz policy actions to 200 Hz arm control.
-          </p>
-        </div>
-      </article>
-
-      <article class="proj">
-        <div class="proj-media proj-media-video">
-          <video muted loop playsinline controls preload="metadata">
-            <source src="/videos/dexterous-hand-demo.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div class="proj-body">
-          <h3>Dexterous-Hand VLA Pipeline</h3>
-          <p class="proj-meta">Real Robot Pipeline &middot; Teleoperation &middot; 22-DoF Arm-Hand Coordination</p>
-          <p>
-            At Shanghai Jiao Tong University, I built the teleoperation, data collection,
-            and evaluation stack for a LinkerHand O6 + xArm6 platform. This work grounds the
-            real-robot side of my current interests, especially contact-rich data collection, dexterous
-            action spaces, and deployment-time evaluation.
-          </p>
-        </div>
-      </article>
-
-      <article class="proj">
-        <div class="proj-media proj-media-video">
-          <video muted loop playsinline controls preload="metadata">
-            <source src="/videos/imitation-learning-demo.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div class="proj-body">
-          <h3>Language-Guided Imitation Learning</h3>
-          <p class="proj-meta">MEng Thesis &middot; Language-Conditioned Manipulation &middot; Closed-Loop Recovery</p>
-          <p>
-            My MEng thesis built a closed-loop system where an LLM planner decomposes natural-language
-            commands into a sub-task DAG and a behaviour-tree controller orchestrates perception,
-            policy execution, and automatic recovery. The project achieved 100% success on pick-and-place
-            and a 2.4&times; improvement over a code-as-policy baseline.
-          </p>
-          <p class="proj-links">
-            <a href="https://drive.google.com/file/d/1K73N2DSxgWx-KpYjoMT5HGPZa2O6FDzf/view" target="_blank" rel="noopener">Thesis</a>
-          </p>
-        </div>
-      </article>
-
-      <article class="proj">
-        <div class="proj-media">
-          <img src="/images/evo-sota-leaderboard.png" alt="Evo-SOTA VLA Benchmark Leaderboard" loading="lazy"/>
-        </div>
-        <div class="proj-body">
-          <h3>Evo-SOTA &mdash; VLA Benchmark Leaderboard</h3>
-          <p class="proj-meta">Benchmarking Infrastructure &middot; VLA Landscape Analysis &middot; Open Source</p>
-          <p>
-            I built and maintain an open-source leaderboard comparing Vision-Language-Action
-            models across eight benchmarks, including LIBERO, CALVIN, Meta-World, RoboChallenge,
-            and RoboTwin 2.0, alongside a dexterous-manipulation track.
-            This project helps me systematically compare architectures, training data sources, and
-            post-training strategies across the current VLA landscape.
-          </p>
-          <p class="proj-links">
-            <a href="https://github.com/MINT-SJTU/Evo-SOTA.io" target="_blank" rel="noopener">GitHub</a>
-            <a href="https://sota.evomind-tech.com/" target="_blank" rel="noopener">Website</a>
-          </p>
-        </div>
-      </article>
-
-    </div>
-  </section>
-
-  <hr class="divider"/>
-
-  <!-- Experience -->
-  <section id="experience" class="section">
-    <div class="container">
-      <h2><a href="#experience" style="color: inherit">background</a></h2>
-      <div class="exp-list">
-        <div class="exp-item">
-          <div class="exp-date">10/2026 &mdash; Present</div>
-          <div class="exp-body">
-            <h3>PhD Student &middot; University College London</h3>
-            <p>Supervised by Zhibin Li. Research interests in multimodal foundation models, low-latency visuomotor policies, world models, and learning through physical interaction.</p>
+          <div class="bio-groups">
+            <div class="bio-group">
+              <span class="bio-group-title">Foundation Models &amp; Real-Time Control</span>
+              <p class="bio-group-desc">Combining multimodal foundation models with low-latency visuomotor policies, with an emphasis on responsive closed-loop behaviour and reliable deployment on real robots.</p>
+            </div>
+            <div class="bio-group">
+              <span class="bio-group-title">World Models &amp; Physical Interaction</span>
+              <p class="bio-group-desc">Exploring how world models and foundation models can learn from physical interaction, and how predictive representations can support robot learning, planning, and control.</p>
+            </div>
           </div>
         </div>
-        <div class="exp-item">
-          <div class="exp-date">04/2026 &mdash; 10/2026</div>
-          <div class="exp-body">
-            <h3>Research Assistant &middot; University College London</h3>
-            <p>Research on foundation models and real-world robot learning. Completed the RAI project during this period, developing robot control, data collection, policy training, and evaluation infrastructure.</p>
-          </div>
-        </div>
-        <div class="exp-item">
-          <div class="exp-date">12/2025 &mdash; 04/2026</div>
-          <div class="exp-body">
-            <h3>Research Assistant &middot; Shanghai Jiao Tong University</h3>
-            <p>Research with Professor Bo Zhao on Vision-Language-Action models for dexterous manipulation and VLA benchmarking (Evo-SOTA). Built teleoperation, data collection, training, and evaluation pipelines for a LinkerHand O6 + xArm6 platform.</p>
-          </div>
-        </div>
-        <div class="exp-item">
-          <div class="exp-date">06/2025 &mdash; 12/2025</div>
-          <div class="exp-body">
-            <h3>Applied Scientist Intern &middot; Thomson Reuters Labs</h3>
-            <p>Developed agentic capabilities for Westlaw Deep Research Agent and owned guardrails for query-intent classification and policy routing. Benchmarked and fine-tuned small language models for guardrail classification.</p>
-          </div>
-        </div>
-        <div class="exp-item">
-          <div class="exp-date">2021 &mdash; 2025</div>
-          <div class="exp-body">
-            <h3>MEng Computing (AI &amp; ML) &middot; Imperial College London</h3>
-            <p>First-class Honours. Thesis on multimodal imitation learning for tabletop manipulation. Coursework in deep learning, computer vision, reinforcement learning, NLP, and robotics.</p>
-          </div>
-        </div>
-        <div class="exp-item">
-          <div class="exp-date">2024</div>
-          <div class="exp-body">
-            <h3>NLP Researcher Intern &middot; Huawei</h3>
-            <p>Built LLM-based pipelines for automated knowledge-graph construction on large-scale GPU clusters. Acknowledged in a Findings of ACL 2025 paper.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+      </section>
 
-  <hr class="divider"/>
+      <!-- Experience -->
+      <section id="experience" class="section">
+        <h2 class="section-title"><span aria-hidden="true">💼</span> Experience</h2>
+        <div class="exp-list">
+          <div class="exp-item">
+            <div class="exp-main">
+              <div class="exp-role">Research Assistant &middot; <span class="exp-org">University College London</span></div>
+              <p class="exp-desc">Research on foundation models and real-world robot learning. Completed the RAI project during this period, developing robot control, data collection, policy training, and evaluation infrastructure.</p>
+            </div>
+            <div class="exp-side">
+              <div class="exp-date">04/2026 &ndash; 10/2026</div>
+              <div class="exp-loc">London, UK</div>
+            </div>
+          </div>
+          <div class="exp-item">
+            <div class="exp-main">
+              <div class="exp-role">Research Assistant &middot; <span class="exp-org">Shanghai Jiao Tong University</span></div>
+              <p class="exp-desc">Research with Professor Bo Zhao on Vision-Language-Action models for dexterous manipulation and VLA benchmarking (Evo-SOTA). Built teleoperation, data collection, training, and evaluation pipelines for a LinkerHand O6 + xArm6 platform.</p>
+            </div>
+            <div class="exp-side">
+              <div class="exp-date">12/2025 &ndash; 04/2026</div>
+              <div class="exp-loc">Shanghai, China</div>
+            </div>
+          </div>
+          <div class="exp-item">
+            <div class="exp-main">
+              <div class="exp-role">Applied Scientist Intern &middot; <span class="exp-org">Thomson Reuters Labs</span></div>
+              <p class="exp-desc">Developed agentic capabilities for Westlaw Deep Research Agent and owned guardrails for query-intent classification and policy routing. Benchmarked and fine-tuned small language models for guardrail classification.</p>
+            </div>
+            <div class="exp-side">
+              <div class="exp-date">06/2025 &ndash; 12/2025</div>
+              <div class="exp-loc">London, UK</div>
+            </div>
+          </div>
+          <div class="exp-item">
+            <div class="exp-main">
+              <div class="exp-role">NLP Researcher Intern &middot; <span class="exp-org">Huawei</span></div>
+              <p class="exp-desc">Built LLM-based pipelines for automated knowledge-graph construction on large-scale GPU clusters. Acknowledged in a Findings of ACL 2025 paper.</p>
+            </div>
+            <div class="exp-side">
+              <div class="exp-date">04/2024 &ndash; 09/2024</div>
+              <div class="exp-loc">London, UK</div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-  <!-- Beyond the Lab -->
-  <section id="life" class="section">
-    <div class="container">
-      <h2><a href="#life" style="color: inherit">beyond the lab</a></h2>
-      <p class="section-desc">
-        Outside research, I spend most of my time climbing. I summited Kilimanjaro
-        and played on Imperial College's Men's 1st Basketball team.
-      </p>
-      <div class="life-grid">
-        <div class="life-card">
-          <img src="/images/bouldering.jpg" alt="Bouldering" loading="lazy"/>
+      <!-- Publications -->
+      <section id="publications" class="section">
+        <h2 class="section-title"><span aria-hidden="true">📝</span> Publications</h2>
+        <div class="pub-toolbar">
+          <div class="pub-note">* denotes co-first author.</div>
+          <div class="pub-actions">
+            <a class="pub-action" href="https://github.com/rdlwicked" target="_blank" rel="noopener">GitHub</a>
+            <a class="pub-action pub-action-primary" href="/docs/cv.pdf?v=c3b1bfbe694d" target="_blank" rel="noopener">Full CV</a>
+          </div>
         </div>
-        <div class="life-card">
-          <img src="/images/outdoor-climbing.jpg" alt="Rock climbing outdoors" loading="lazy"/>
-        </div>
-        <div class="life-card">
-          <img src="/images/rock-climbing.jpg" alt="Rock climbing" loading="lazy"/>
-        </div>
-        <div class="life-card">
-          <img src="/images/kilimanjaro-summit.jpg" alt="Kilimanjaro summit" loading="lazy"/>
-        </div>
-        <div class="life-card">
-          <img src="/images/basketball-team.jpg" alt="Imperial Basketball team" loading="lazy"/>
-        </div>
-      </div>
-    </div>
-  </section>
+        <ol class="pub-list">
+          <li class="pub-item">
+            <div class="pub-content">
+              <a class="pub-title" href="#rai">RAI: Recursive Accelerated Imitation for Robot Manipulation</a><br/>
+              <span class="pub-me">Yiqin Li</span>*, et al.
+              <div class="pub-link-row">
+                <span class="pub-venue">Under review at ICRA 2027</span>
+                <a class="pub-link" href="#rai">Project</a>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </section>
 
-  <hr class="divider"/>
+      <!-- Projects -->
+      <section id="projects" class="section">
+        <h2 class="section-title"><span aria-hidden="true">🤖</span> Selected Research &amp; Projects</h2>
 
-  <!-- Contact -->
-  <footer id="contact" class="section">
-    <div class="container">
-      <h2><a href="#contact" style="color: inherit">contact</a></h2>
-      <p class="section-desc">
-        I am happy to discuss research, engineering work, or collaborations in
-        robot learning and embodied AI.
-      </p>
-      <div class="contact-row">
-        <a href="mailto:yiqinli230@gmail.com">yiqinli230@gmail.com</a>
-        <span class="sep">/</span>
-        <a href="https://github.com/rdlwicked" target="_blank" rel="noopener">GitHub</a>
-        <span class="sep">/</span>
-        <a href="https://linkedin.com/in/yiqin-li" target="_blank" rel="noopener">LinkedIn</a>
-        <span class="sep">/</span>
-        <a href="https://drive.google.com/file/d/1K73N2DSxgWx-KpYjoMT5HGPZa2O6FDzf/view" target="_blank" rel="noopener">Thesis</a>
-      </div>
-      <p class="footer-note">Updated October 2026</p>
-    </div>
-  </footer>
+        <div class="pub-section-title">University College London</div>
+        <ol class="pub-list">
+          <li class="proj-item" id="tacdexter">
+            <div class="proj-content">
+              <h3 class="proj-title">TacDexter: Visuo-Tactile Dexterous Manipulation Dataset</h3>
+              <div class="proj-meta">Tactile Sensing &middot; Dexterous Teleoperation &middot; Open Dataset</div>
+              <p>
+                A teleoperation and data-collection system for a 12-DoF tactile dexterous hand (XHAND1),
+                combining hand tracking, VR wrist pose, egocentric RGB, and fingertip tactile sensing.
+                The goal is an open visuo-tactile dataset for learning contact-rich dexterous manipulation.
+              </p>
+              <div class="pub-link-row">
+                <span class="pub-venue">Ongoing &middot; UCL PhD</span>
+              </div>
+            </div>
+          </li>
+
+          <li class="proj-item" id="rrd-vla">
+            <div class="proj-content">
+              <h3 class="proj-title">RRD-VLA: Rectified Recurrent-Depth VLA</h3>
+              <div class="proj-meta">VLA Efficiency &middot; Distillation &middot; Low-Latency Control</div>
+              <p>
+                Recurrent-depth VLAs improve as their action head iterates more, but every iteration adds
+                latency to a real-time control loop. We rectify the recurrent core by distillation so that
+                one or two iterations reach what the full loop converges to, evaluated closed-loop on
+                CALVIN, LIBERO, and SimplerEnv.
+              </p>
+              <div class="pub-link-row">
+                <span class="pub-venue">Ongoing &middot; UCL PhD</span>
+              </div>
+            </div>
+          </li>
+
+          <li class="proj-item has-media" id="rai">
+            <div class="proj-content">
+              <h3 class="proj-title">RAI: Recursive Accelerated Imitation for Robot Manipulation</h3>
+              <div class="proj-meta">Interactive Imitation Learning &middot; Contact-Rich Manipulation</div>
+              <p>
+                RAI closes the loop between imitation learning and deployment: each round executes
+                the current policy faster, records its rollouts with targeted human corrections,
+                and trains the next policy on the accumulated experience. The multimodal
+                flow-matching policy combines vision, proprioception, and estimated contact forces.
+              </p>
+              <p>
+                During my research assistantship at UCL, my work on the project spanned real-robot teleoperation, data collection and conversion,
+                and real-time chunked policy deployment, connecting 30 Hz policy actions to 200 Hz arm control.
+              </p>
+              <div class="pub-link-row">
+                <span class="pub-venue">Under review at ICRA 2027</span>
+                <span class="pub-aside">UCL Research Assistant &middot; April &ndash; October 2026</span>
+              </div>
+            </div>
+            <figure class="proj-media">
+              <video width="1920" height="1080" muted loop playsinline controls preload="metadata" poster="/images/rai-video-poster.jpg" aria-label="RAI real-robot manipulation project video">
+                <source src="/videos/rai-demo.mp4" type="video/mp4">
+                Your browser does not support embedded video. <a href="/videos/rai-demo.mp4">Download the RAI project video</a>.
+              </video>
+              <figcaption>From demonstrations to accelerated, human-corrected robot experience.</figcaption>
+            </figure>
+          </li>
+        </ol>
+
+        <div class="pub-section-title">Shanghai Jiao Tong University</div>
+        <ol class="pub-list">
+          <li class="proj-item has-media">
+            <div class="proj-content">
+              <h3 class="proj-title">Dexterous-Hand VLA Pipeline</h3>
+              <div class="proj-meta">Real Robot Pipeline &middot; Teleoperation &middot; 22-DoF Arm-Hand Coordination</div>
+              <p>
+                At Shanghai Jiao Tong University, I built the teleoperation, data collection,
+                and evaluation stack for a LinkerHand O6 + xArm6 platform. This work grounds the
+                real-robot side of my current interests, especially contact-rich data collection, dexterous
+                action spaces, and deployment-time evaluation.
+              </p>
+            </div>
+            <figure class="proj-media">
+              <video width="720" height="1280" muted loop playsinline controls preload="metadata" aria-label="Dexterous-hand VLA pipeline video">
+                <source src="/videos/dexterous-hand-demo.mp4" type="video/mp4">
+              </video>
+            </figure>
+          </li>
+
+          <li class="proj-item has-media">
+            <div class="proj-content">
+              <h3 class="proj-title">Evo-SOTA: VLA Benchmark Leaderboard</h3>
+              <div class="proj-meta">Benchmarking Infrastructure &middot; VLA Landscape Analysis &middot; Open Source</div>
+              <p>
+                I built and maintain an open-source leaderboard comparing Vision-Language-Action
+                models across eight benchmarks, including LIBERO, CALVIN, Meta-World, RoboChallenge,
+                and RoboTwin 2.0, alongside a dexterous-manipulation track.
+                This project helps me systematically compare architectures, training data sources, and
+                post-training strategies across the current VLA landscape.
+              </p>
+              <div class="pub-link-row">
+                <a class="pub-link" href="https://github.com/MINT-SJTU/Evo-SOTA.io" target="_blank" rel="noopener">GitHub</a>
+                <a class="pub-link" href="https://sota.evomind-tech.com/" target="_blank" rel="noopener">Website</a>
+              </div>
+            </div>
+            <figure class="proj-media">
+              <img src="/images/evo-sota-leaderboard.png" alt="Evo-SOTA VLA Benchmark Leaderboard" width="1039" height="730" loading="lazy"/>
+            </figure>
+          </li>
+        </ol>
+
+        <div class="pub-section-title">Imperial College London</div>
+        <ol class="pub-list">
+          <li class="proj-item has-media">
+            <div class="proj-content">
+              <h3 class="proj-title">Language-Guided Imitation Learning</h3>
+              <div class="proj-meta">MEng Thesis &middot; Language-Conditioned Manipulation &middot; Closed-Loop Recovery</div>
+              <p>
+                My MEng thesis built a closed-loop system where an LLM planner decomposes natural-language
+                commands into a sub-task DAG and a behaviour-tree controller orchestrates perception,
+                policy execution, and automatic recovery. The project achieved 100% success on pick-and-place
+                and a 2.4&times; improvement over a code-as-policy baseline.
+              </p>
+              <div class="pub-link-row">
+                <a class="pub-link" href="https://drive.google.com/file/d/1K73N2DSxgWx-KpYjoMT5HGPZa2O6FDzf/view" target="_blank" rel="noopener">Thesis</a>
+              </div>
+            </div>
+            <figure class="proj-media">
+              <video width="1280" height="720" muted loop playsinline controls preload="metadata" aria-label="Language-guided imitation learning video">
+                <source src="/videos/imitation-learning-demo.mp4" type="video/mp4">
+              </video>
+            </figure>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Education -->
+      <section id="education" class="section">
+        <h2 class="section-title"><span aria-hidden="true">📖</span> Education</h2>
+        <div class="edu-list">
+          <div class="edu-item edu-ucl">
+            <div class="edu-school">University College London</div>
+            <div class="edu-date">10/2026 &ndash; Present</div>
+            <div class="edu-degree">PhD Student</div>
+            <div class="edu-location">United Kingdom</div>
+            <div class="edu-detail">Supervised by <a href="https://www.linkedin.com/in/zhibin-alex-li/" target="_blank" rel="noopener">Zhibin Li</a>. Research interests in multimodal foundation models, low-latency visuomotor policies, world models, and learning through physical interaction.</div>
+          </div>
+          <div class="edu-item edu-imperial">
+            <div class="edu-school">Imperial College London <span class="edu-badge">First-class Honours</span></div>
+            <div class="edu-date">10/2021 &ndash; 07/2025</div>
+            <div class="edu-degree">MEng Computing (AI &amp; ML)</div>
+            <div class="edu-location">United Kingdom</div>
+            <div class="edu-detail">Thesis on multimodal imitation learning for tabletop manipulation. Coursework in deep learning, computer vision, reinforcement learning, NLP, and robotics.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Honours & Awards -->
+      <section id="honours" class="section">
+        <h2 class="section-title"><span aria-hidden="true">🏅</span> Honours &amp; Awards</h2>
+        <div class="awards-card">
+          <div class="awards-card-header"><span aria-hidden="true">🏆</span> Competitions</div>
+          <div class="awards-card-body">
+            <div class="award-row"><span class="award-name">Fitch Group Code for Good Codeathon</span><span class="award-note">First place</span></div>
+            <div class="award-row"><span class="award-name">UKIEPC 2023</span><span class="award-note">Top 100</span></div>
+            <div class="award-row"><span class="award-name">Ripple X EasyA Hackathon</span><span class="award-note">Runner-up</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Beyond the Lab -->
+      <section id="life" class="section">
+        <h2 class="section-title"><span aria-hidden="true">🧗</span> Beyond the Lab</h2>
+        <div class="card life-card">
+          <p class="card-text">
+            Outside research, I spend most of my time climbing. I summited Kilimanjaro
+            and played on Imperial College's Men's 1st Basketball team.
+          </p>
+          <div class="life-grid">
+            <button class="life-photo" type="button"><img src="/images/bouldering.jpg" alt="Bouldering" loading="lazy"/></button>
+            <button class="life-photo" type="button"><img src="/images/outdoor-climbing.jpg" alt="Rock climbing outdoors" loading="lazy"/></button>
+            <button class="life-photo" type="button"><img src="/images/rock-climbing.jpg" alt="Rock climbing" loading="lazy"/></button>
+            <button class="life-photo" type="button"><img src="/images/kilimanjaro-summit.jpg" alt="Kilimanjaro summit" loading="lazy"/></button>
+            <button class="life-photo" type="button"><img src="/images/basketball-team.jpg" alt="Imperial Basketball team" loading="lazy"/></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" class="section">
+        <h2 class="section-title"><span aria-hidden="true">✉️</span> Contact</h2>
+        <div class="card contact-card">
+          <p class="card-text">
+            I am happy to discuss research, engineering work, or collaborations in
+            robot learning and embodied AI.
+          </p>
+          <div class="contact-row">
+            <a class="pub-action pub-action-primary" href="mailto:yiqinli230@gmail.com">yiqinli230@gmail.com</a>
+            <a class="pub-action" href="https://github.com/rdlwicked" target="_blank" rel="noopener">GitHub</a>
+            <a class="pub-action" href="https://linkedin.com/in/yiqin-li" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="pub-action" href="https://drive.google.com/file/d/1K73N2DSxgWx-KpYjoMT5HGPZa2O6FDzf/view" target="_blank" rel="noopener">Thesis</a>
+          </div>
+        </div>
+        <p class="footer-note">Updated October 2026</p>
+      </section>
+
+    </main>
+  </div>
 
   <!-- Lightbox -->
-  <div class="lightbox" id="lightbox">
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
     <img src="" alt=""/>
   </div>
 
